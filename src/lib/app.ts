@@ -11,11 +11,18 @@ export const getAppConfig = () => {
     configApiLimit: process.env.NEXT_PUBLIC_CONFIG_API_LIMIT || 20,
     configApiDelay: process.env.NEXT_PUBLIC_CONFIG_API_DELAY || 3000,
     configNotifTimeout: process.env.NEXT_PUBLIC_CONFIG_NOTIF_TIMEOUT || 5000,
+    
+    cookieAccessToken: "ba_access_token",
+    cookieRefreshToken: "ba_refresh_token",
   }
 }
 
 const AppConfig = getAppConfig()
+const AccessTokenKey = AppConfig.cookieAccessToken
+const RefreshTokenKey = AppConfig.cookieRefreshToken
 
 export {
-  AppConfig
+  AppConfig,
+  AccessTokenKey,
+  RefreshTokenKey,
 }

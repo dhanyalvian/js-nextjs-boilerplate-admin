@@ -1,7 +1,7 @@
 //- src/app/(admin)/layout.tsx
 
 import type { Metadata } from "next"
-import { Roboto_Flex, Roboto_Mono } from "next/font/google"
+import { Roboto, Roboto_Mono } from "next/font/google"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/core/app-sidebar"
 import { AppFooter } from "@/components/core/app-layout"
@@ -9,8 +9,8 @@ import "./../globals.css"
 import ReactQueryProvider from "./../provider"
 import { AppConfig } from "@/lib/app"
 
-const fontSans = Roboto_Flex({
-  variable: "--font-roboto-flex",
+const fontSans = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin"],
 })
 

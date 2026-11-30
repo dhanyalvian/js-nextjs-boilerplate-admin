@@ -1,12 +1,13 @@
 //- src/app/api/v1/[...path]/route.ts
 
+import { AccessTokenKey } from "@/lib/app"
 import axios from "axios"
 import { cookies } from "next/headers"
 import { NextRequest, NextResponse } from "next/server"
 
 export async function getAccessToken(): Promise<string> {
   const cookieStore = await cookies()
-  return cookieStore.get("access_token")?.value || ""
+  return cookieStore.get(AccessTokenKey)?.value || ""
 }
 
 export async function GET(req: NextRequest) {

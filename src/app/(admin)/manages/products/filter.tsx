@@ -18,11 +18,6 @@ export const GetDataTableFilter = ({
   isLoading,
 }: GetDataTableFilterProps): DataTableFilterProps => {
   return [
-    // {
-    //   type: "dateRange",
-    //   key: "transactionDate",
-    //   label: "Date",
-    // },
     {
       type: "checkbox",
       id: "brand",

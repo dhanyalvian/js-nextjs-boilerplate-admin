@@ -2,12 +2,13 @@
 
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import { AccessTokenKey } from "./lib/app"
 
 const PUBLIC_PATHS = ["/login", "/register", "/forgot-password"]
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
-  const accessToken = req.cookies.get("access_token")
+  const accessToken = req.cookies.get(AccessTokenKey)
 
   // 🔐 Not logged in & trying to access protected page
   if (!accessToken && !PUBLIC_PATHS.includes(pathname)) {
@@ -22,9 +23,9 @@ export function proxy(req: NextRequest) {
   }
 
   if (req.nextUrl.pathname.startsWith("/api")) {
-    const token = req.cookies.get("access_token");
+    const token = req.cookies.get(AccessTokenKey)
     if (!token) {
-      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 })
     }
   }
 

@@ -99,7 +99,7 @@ export const DataTable = <T extends object>({
             <ButtonSubmit
               label="Apply"
               size="sm"
-              className="mt-0 rounded-full text-xs-plus! text-white shadow-xs"
+              className="mt-0 rounded-full text-xs-plus! text-white shadow-none"
               iconLeft={FunnelIcon}
               disabled={isLoading || !hasActive}
             />

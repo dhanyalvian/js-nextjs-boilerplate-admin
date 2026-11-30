@@ -27,7 +27,7 @@ export function NavSecondary({
   return (
     <SidebarGroup {...props}>
       <SidebarGroupContent>
-        <SidebarMenu className="gap-px">
+        <SidebarMenu className="gap-0.5">
           {menus.map((menu) => (
             <SidebarMenuItem key={menu.title}>
               <SidebarMenuButton

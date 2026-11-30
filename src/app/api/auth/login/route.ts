@@ -1,5 +1,6 @@
 //- src/app/api/auth/login/route.ts
 
+import { AccessTokenKey, RefreshTokenKey } from "@/lib/app"
 import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
 
@@ -20,14 +21,14 @@ export async function POST(req: Request) {
 
   const data = await res.json()
 
-  ;(await cookies()).set("access_token", data.record.accessToken, {
+  ;(await cookies()).set(AccessTokenKey, data.record.accessToken, {
     httpOnly: true,
     secure: true,
     sameSite: "strict",
     path: "/",
   })
 
-  ;(await cookies()).set("refresh_token", data.record.refreshToken, {
+  ;(await cookies()).set(RefreshTokenKey, data.record.refreshToken, {
     httpOnly: true,
     secure: true,
     sameSite: "strict",

@@ -1,11 +1,12 @@
 //- src/app/api/auth/refresh-token/route.ts
 
+import { AccessTokenKey, RefreshTokenKey } from "@/lib/app"
 import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
 
 export async function POST() {
   const cookieStore = await cookies()
-  const refreshToken = cookieStore.get("refresh_token")?.value
+  const refreshToken = cookieStore.get(AccessTokenKey)?.value
 
   if (!refreshToken) {
     return NextResponse.json({ message: "No refresh token" }, { status: 401 })
@@ -19,21 +20,21 @@ export async function POST() {
   })
 
   if (!res.ok) {
-    cookieStore.delete("access_token")
-    cookieStore.delete("refresh_token")
+    cookieStore.delete(AccessTokenKey)
+    cookieStore.delete(RefreshTokenKey)
     return NextResponse.json({ message: "Refresh token expired" }, { status: 401 })
   }
 
   const data = await res.json()
 
-  ;(await cookies()).set("access_token", data.record.accessToken, {
+  ;(await cookies()).set(AccessTokenKey, data.record.accessToken, {
     httpOnly: true,
     secure: true,
     sameSite: "strict",
     path: "/",
   })
 
-  ;(await cookies()).set("refresh_token", data.record.refreshToken, {
+  ;(await cookies()).set(RefreshTokenKey, data.record.refreshToken, {
     httpOnly: true,
     secure: true,
     sameSite: "strict",

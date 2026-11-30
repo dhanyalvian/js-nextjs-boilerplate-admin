@@ -28,7 +28,7 @@ export const DataTableSearch = ({
   }
 
   return (
-    <InputGroup className="bg-card w-full max-w-70 h-8 gap-0 rounded-full shadow-xs">
+    <InputGroup className="bg-card w-full max-w-70 h-8 gap-0 rounded-full shadow-none hover:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-0">
       <InputGroupAddon className="pl-2 gap-1">
         <HugeiconsIcon
           icon={SearchIcon}

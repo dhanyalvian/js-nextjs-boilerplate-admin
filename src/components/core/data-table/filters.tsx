@@ -98,14 +98,14 @@ export const FilterCheckbox = ({
           size="sm"
           role="combobox"
           aria-expanded={open}
-          className="w-auto justify-between font-normal shadow-xs h-8 shrink-0"
+          className="w-auto justify-between font-normal shadow-none h-8 shrink-0 hover:border-ring data-[state=open]:border-ring"
           disabled={isLoading}
         >
           {displaySelected()}
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="start" className="min-w-fit w-auto m-0 p-0 shadow-xs rounded-2xl overflow-hidden">
+      <PopoverContent align="start" className="min-w-fit w-auto m-0 p-0 shadow-none rounded-2xl overflow-hidden">
         <Command key={key} className="p-0 rounded-2xl">
           {searchable && (
             <CommandInput placeholder={`Search ${label}...`} className="" />
@@ -191,13 +191,13 @@ export const FilterDateRange = ({
 
   return (
     <Popover>
-      <PopoverTrigger asChild className="rounded-full shadow-xs">
+      <PopoverTrigger asChild className="rounded-full shadow-none">
         <Button
           type="button"
           variant="outline"
           size="sm"
           className={cn(
-            "justify-start px-2.5 font-normal text-xs-plus h-8",
+            "justify-start px-2.5 font-normal text-xs-plus h-8 hover:border-ring data-[state=open]:border-ring",
             !value.from && "text-muted-foreground",
           )}
           disabled={disabled}
@@ -224,7 +224,7 @@ export const FilterDateRange = ({
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="start" className="w-auto p-0 rounded-xl shadow-xs">
+      <PopoverContent align="start" className="w-auto p-0 rounded-xl shadow-none">
         <Calendar
           mode="range"
           defaultMonth={value.from}
@@ -277,7 +277,7 @@ export const FilterReset = ({ disabled = false, onClick }: FilterResetProps) => 
       type="button"
       variant="link"
       size="sm"
-      className="justify-start px-2.5 border-dashed font-normal text-muted-foreground text-xs"
+      className="h-8 justify-start px-2.5 border-dashed font-normal text-muted-foreground text-xs"
       disabled={disabled}
       onClick={onClick}
     >

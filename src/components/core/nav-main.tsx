@@ -45,6 +45,7 @@ export const NavMain = ({ menus }: NavMainProps) => {
                   <CollapsibleTrigger asChild>
                     <SidebarMenuButton
                       tooltip={menu.title}
+                      isActive={menu.submenus?.some((submenu) => submenu.url === pathname)}
                       className={`rounded-full ${menu.soon ? "text-muted-foreground/70" : ""}`}
                     >
                       {menu.icon && <HugeiconsIcon icon={menu.icon} className="nav-icon text-sidebar-icon" />}
@@ -56,8 +57,9 @@ export const NavMain = ({ menus }: NavMainProps) => {
                       />
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
+                  
                   <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                    <SidebarMenuSub className="gap-0.5">
+                    <SidebarMenuSub className="gap-0.5 pt-0.5 pb-0">
                       {menu.submenus?.map((submenu) => (
                         <SidebarMenuSubItem key={submenu.title}>
                           <SidebarMenuSubButton

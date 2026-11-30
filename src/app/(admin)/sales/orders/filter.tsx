@@ -16,6 +16,11 @@ export const GetDataTableFilter = ({
 }: GetDataTableFilterProps): DataTableFilterProps => {
   return [
     {
+      type: "dateRange",
+      key: "orderDate",
+      label: "Date",
+    },
+    {
       type: "checkbox",
       id: "status",
       label: "Status",

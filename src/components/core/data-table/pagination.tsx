@@ -60,7 +60,7 @@ export const Pagination = <TData, TValue>({
                     size="sm"
                     onClick={() => setPage(1)}
                     disabled={isLoading || currentPage === 1}
-                    className="bg-background text-xs-plus rounded-full"
+                    className="bg-background text-xs-plus rounded-full shadow-none"
                   >
                     <HugeiconsIcon
                       icon={ChevronFirstIcon}
@@ -84,7 +84,7 @@ export const Pagination = <TData, TValue>({
                     size="sm"
                     onClick={() => setPage(currentPage - 1)}
                     disabled={isLoading || currentPage === 1}
-                    className="bg-background text-xs-plus rounded-full"
+                    className="bg-background text-xs-plus rounded-full shadow-none"
                   >
                     <HugeiconsIcon
                       icon={ChevronLeftIcon}
@@ -114,7 +114,7 @@ export const Pagination = <TData, TValue>({
                     size="sm"
                     onClick={() => setPage(currentPage + 1)}
                     disabled={isLoading || currentPage === totalPages}
-                    className="bg-background text-xs-plus rounded-full"
+                    className="bg-background text-xs-plus rounded-full shadow-none"
                   >
                     <HugeiconsIcon
                       icon={ChevronRightIcon}
@@ -138,7 +138,7 @@ export const Pagination = <TData, TValue>({
                     size="sm"
                     onClick={() => setPage(totalPages)}
                     disabled={isLoading || currentPage === totalPages}
-                    className="bg-background text-xs-plus rounded-full"
+                    className="bg-background text-xs-plus rounded-full shadow-none"
                   >
                     <HugeiconsIcon
                       icon={ChevronLastIcon}
@@ -222,7 +222,7 @@ const renderPages = ({
         key={`dots-${index}`}
         variant="outline"
         size="sm"
-        className={`text-xs-plus font-medium ${page === "..." && "text-muted-foreground"}`}
+        className={`text-xs-plus font-medium shadow-none ${page === "..." && "text-muted-foreground"}`}
         disabled={true}
       >
         <HugeiconsIcon icon={EllipsisIcon} strokeWidth={strokeWidth} />
@@ -232,7 +232,7 @@ const renderPages = ({
         key={page}
         variant="outline"
         size="sm"
-        className={`${currentPage === page && "bg-button-outline-accent"}`}
+        className={`shadow-none ${currentPage === page && "bg-button-outline-accent"}`}
         onClick={() => setPage(page as number)}
         disabled={currentPage === page}
       >
