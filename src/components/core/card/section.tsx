@@ -18,7 +18,7 @@ export const CardSectionStandard = ({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
       {isLoading ? Array.from({ length: cardStats.length }).map((_, i) => (
-        <Card key={i} className="shadow-xs rounded-lg">
+        <Card key={i} className="shadow-xs rounded-xl">
           <CardContent>
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">

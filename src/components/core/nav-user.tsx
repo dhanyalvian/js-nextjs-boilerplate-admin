@@ -80,11 +80,11 @@ export const NavUser = ({ menus }: NavUserProps) => {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="font-[450] rounded-full"
+              className="font-[450] rounded-xl"
             >
-              <Avatar className="h-8 w-8 rounded-full">
+              <Avatar className="h-8 w-8 rounded-xl">
                 <AvatarImage src={avatar} alt={fullname} />
-                <AvatarFallback className="rounded-full">{getInitials(fullname)}</AvatarFallback>
+                <AvatarFallback className="rounded-xl">{getInitials(fullname)}</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left leading-tight">
                 <span className="truncate font-sidebar-menu">{fullname}</span>
@@ -94,16 +94,16 @@ export const NavUser = ({ menus }: NavUserProps) => {
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-2xl"
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-xl"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}
           >
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <Avatar className="h-8 w-8 rounded-full">
+                <Avatar className="h-8 w-8 rounded-xl">
                   <AvatarImage src={avatar} alt={fullname} />
-                  <AvatarFallback className="rounded-full">{getInitials(fullname)}</AvatarFallback>
+                  <AvatarFallback className="rounded-xl">{getInitials(fullname)}</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left leading-tight">
                   <span className="truncate font-sidebar-menu">{fullname}</span>
@@ -115,7 +115,7 @@ export const NavUser = ({ menus }: NavUserProps) => {
             <DropdownMenuGroup>
               {menus.map((menu) => (
                 <Link key={menu.url} href={menu.url}>
-                  <DropdownMenuItem className="rounded-full">
+                  <DropdownMenuItem className="rounded-xl">
                     {menu.icon && (
                       <HugeiconsIcon icon={menu.icon} className="nav-icon text-accent-foreground" />
                     )}
@@ -125,7 +125,7 @@ export const NavUser = ({ menus }: NavUserProps) => {
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleLogout} className="rounded-full">
+            <DropdownMenuItem onClick={handleLogout} className="rounded-xl">
               <HugeiconsIcon icon={LogoutSquare01Icon} className="nav-icon text-accent-foreground" />
               <span className="truncate font-sidebar-menu">Keluar</span>
             </DropdownMenuItem>

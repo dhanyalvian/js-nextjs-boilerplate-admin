@@ -53,9 +53,9 @@ export const DataTable = <T extends object>({
   }
 
   return (
-    <div className="flex flex-col bg-white rounded-2xl border shadow-xs">
+    <div className="flex flex-col bg-white rounded-xl border shadow-xs">
       <form onSubmit={handleApply}>
-        <div className="bg-header flex flex-row gap-2 p-2 justify-between items-center rounded-t-2xl">
+        <div className="bg-header flex flex-row gap-2 p-2 justify-between items-center rounded-t-xl">
           {search && (
             <DataTableSearch
               searchValue={search.searchValue}
@@ -99,7 +99,7 @@ export const DataTable = <T extends object>({
             <ButtonSubmit
               label="Apply"
               size="sm"
-              className="mt-0 rounded-full text-xs-plus! text-white shadow-none"
+              className="mt-0 rounded-xl text-xs-plus! text-white shadow-none"
               iconLeft={FunnelIcon}
               disabled={isLoading || !hasActive}
             />

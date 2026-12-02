@@ -49,7 +49,7 @@ const PageCard = ({
           </span>
         </div>
 
-        <Card className="bg-main py-0 pt-4 rounded-2xl shadow-xs">
+        <Card className="bg-main py-0 pt-4 rounded-xl shadow-xs">
           <CardHeader className="gap-0">
             <CardTitle className="text-lg">{title}</CardTitle>
             <CardDescription>

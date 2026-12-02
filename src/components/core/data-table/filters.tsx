@@ -91,7 +91,7 @@ export const FilterCheckbox = ({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild className="rounded-2xl text-xl-plus">
+      <PopoverTrigger asChild className="rounded-xl text-xl-plus">
         <Button
           type="button"
           variant="outline"
@@ -105,8 +105,8 @@ export const FilterCheckbox = ({
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="start" className="min-w-fit w-auto m-0 p-0 shadow-none rounded-2xl overflow-hidden">
-        <Command key={key} className="p-0 rounded-2xl">
+      <PopoverContent align="start" className="min-w-fit w-auto m-0 p-0 shadow-none rounded-xl overflow-hidden">
+        <Command key={key} className="p-0 rounded-xl">
           {searchable && (
             <CommandInput placeholder={`Search ${label}...`} className="" />
           )}
@@ -131,7 +131,7 @@ export const FilterCheckbox = ({
                     <div
                       // Using a simple div or Checkbox component wrapper for alignment
                       className={cn(
-                        "flex items-center justify-center h-4 w-4 rounded border border-primary transition-colors",
+                        "flex items-center justify-center h-4 w-4 rounded-sm border border-primary transition-colors",
                         isChecked
                           ? "bg-primary text-primary-foreground"
                           : "opacity-15"
@@ -155,7 +155,7 @@ export const FilterCheckbox = ({
               <Separator />
 
               <CommandGroup>
-                <CommandItem className="cursor-pointer text-xs justify-center p-1 rounded-full">
+                <CommandItem className="cursor-pointer text-xs justify-center p-1 rounded-lg">
                   <div
                     className="flex flex-row items-center justify-center gap-1.5 w-full h-full text-muted-foreground"
                     onClick={() => {
@@ -191,7 +191,7 @@ export const FilterDateRange = ({
 
   return (
     <Popover>
-      <PopoverTrigger asChild className="rounded-full shadow-none">
+      <PopoverTrigger asChild className="rounded-xl shadow-none">
         <Button
           type="button"
           variant="outline"
@@ -236,31 +236,31 @@ export const FilterDateRange = ({
           disabled={{
             after: new Date(),
           }}
-          classNames={{
-            day: "[&:last-child[data-selected=true]_button]:rounded-r-full [&:first-child[data-selected=true]_button]:rounded-l-full",
-            today: "bg-accent text-accent-foreground rounded-full data-[selected=true]:rounded-full",
-            range_start: "rounded-l-full bg-accent",
-            range_end: "rounded-r-full bg-accent",
-            button_previous: cn(
-              buttonVariants({ variant: "ghost" }),
-              "size-(--cell-size) aria-disabled:opacity-50 p-0 select-none rounded-full",
-            ),
-            button_next: cn(
-              buttonVariants({ variant: "ghost" }),
-              "size-(--cell-size) aria-disabled:opacity-50 p-0 select-none rounded-full",
-            ),
-          }}
-          components={{
-            DayButton: ({ className, ...props }) => (
-              <CalendarDayButton
-                className={cn(
-                  "data-[selected-single=true]:rounded-full data-[range-start=true]:rounded-full data-[range-start=true]:rounded-l-full data-[range-end=true]:rounded-full data-[range-end=true]:rounded-r-full hover:rounded-full data-[range-middle=true]:hover:rounded-none",
-                  className,
-                )}
-                {...props}
-              />
-            ),
-          }}
+           classNames={{
+             day: "[&:last-child[data-selected=true]_button]:rounded-r-xl [&:first-child[data-selected=true]_button]:rounded-l-xl",
+             today: "bg-accent text-accent-foreground data-[today]:not([data-selected=true]):rounded-xl",
+             range_start: "rounded-l-xl bg-accent",
+             range_end: "rounded-r-xl bg-accent",
+             button_previous: cn(
+               buttonVariants({ variant: "ghost" }),
+               "size-(--cell-size) aria-disabled:opacity-50 p-0 select-none rounded-xl",
+             ),
+             button_next: cn(
+               buttonVariants({ variant: "ghost" }),
+               "size-(--cell-size) aria-disabled:opacity-50 p-0 select-none rounded-xl",
+             ),
+           }}
+           components={{
+             DayButton: ({ className, ...props }) => (
+               <CalendarDayButton
+                 className={cn(
+                   "data-[selected-single=true]:rounded-xl data-[range-start=true]:rounded-xl data-[range-start=true]:rounded-l-xl data-[range-end=true]:rounded-xl data-[range-end=true]:rounded-r-xl hover:rounded-xl data-[range-middle=true]:hover:rounded-none",
+                   className,
+                 )}
+                 {...props}
+               />
+             ),
+           }}
         />
       </PopoverContent>
     </Popover>
@@ -277,7 +277,7 @@ export const FilterReset = ({ disabled = false, onClick }: FilterResetProps) => 
       type="button"
       variant="link"
       size="sm"
-      className="h-8 justify-start px-2.5 border-dashed font-normal text-muted-foreground text-xs"
+      className="h-8 justify-start px-2.5 border-dashed font-normal text-muted-foreground text-xs rounded-lg"
       disabled={disabled}
       onClick={onClick}
     >

@@ -42,7 +42,7 @@ export const Pagination = <TData, TValue>({
   return (
     <TableFooter>
       <TableRow>
-        <TableCell colSpan={columns.length} className="bg-header rounded-b-2xl">
+        <TableCell colSpan={columns.length} className="bg-header rounded-b-xl">
           <div className="w-full flex items-center justify-between pl-0 pr-0">
             <div className="flex space-x-2 items-center">
               <Badge variant="secondary" className="bg-header font-normal">
@@ -60,7 +60,7 @@ export const Pagination = <TData, TValue>({
                     size="sm"
                     onClick={() => setPage(1)}
                     disabled={isLoading || currentPage === 1}
-                    className="bg-background text-xs-plus rounded-full shadow-none"
+                    className="bg-background text-xs-plus rounded-xl shadow-none"
                   >
                     <HugeiconsIcon
                       icon={ChevronFirstIcon}
@@ -84,7 +84,7 @@ export const Pagination = <TData, TValue>({
                     size="sm"
                     onClick={() => setPage(currentPage - 1)}
                     disabled={isLoading || currentPage === 1}
-                    className="bg-background text-xs-plus rounded-full shadow-none"
+                    className="bg-background text-xs-plus rounded-xl shadow-none"
                   >
                     <HugeiconsIcon
                       icon={ChevronLeftIcon}
@@ -114,7 +114,7 @@ export const Pagination = <TData, TValue>({
                     size="sm"
                     onClick={() => setPage(currentPage + 1)}
                     disabled={isLoading || currentPage === totalPages}
-                    className="bg-background text-xs-plus rounded-full shadow-none"
+                    className="bg-background text-xs-plus rounded-xl shadow-none"
                   >
                     <HugeiconsIcon
                       icon={ChevronRightIcon}
@@ -138,7 +138,7 @@ export const Pagination = <TData, TValue>({
                     size="sm"
                     onClick={() => setPage(totalPages)}
                     disabled={isLoading || currentPage === totalPages}
-                    className="bg-background text-xs-plus rounded-full shadow-none"
+                    className="bg-background text-xs-plus rounded-xl shadow-none"
                   >
                     <HugeiconsIcon
                       icon={ChevronLastIcon}

@@ -33,7 +33,7 @@ export function NavSecondary({
               <SidebarMenuButton
                 asChild
                 isActive={pathname === menu.url}
-                className={`font-[450] rounded-full ${menu.soon ? "text-muted-foreground/70" : ""}`}
+                className={`font-[450] rounded-xl ${menu.soon ? "text-muted-foreground/70" : ""}`}
               >
                 <Link href={menu.url}>
                   {menu.icon && (

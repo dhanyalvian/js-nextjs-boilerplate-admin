@@ -46,7 +46,7 @@ export const NavMain = ({ menus }: NavMainProps) => {
                     <SidebarMenuButton
                       tooltip={menu.title}
                       isActive={menu.submenus?.some((submenu) => submenu.url === pathname)}
-                      className={`rounded-full ${menu.soon ? "text-muted-foreground/70" : ""}`}
+                      className={`rounded-xl ${menu.soon ? "text-muted-foreground/70" : ""}`}
                     >
                       {menu.icon && <HugeiconsIcon icon={menu.icon} className="nav-icon text-sidebar-icon" />}
                       <span className="font-sidebar-menu">{menu.title}</span>
@@ -65,7 +65,7 @@ export const NavMain = ({ menus }: NavMainProps) => {
                           <SidebarMenuSubButton
                             asChild
                             isActive={pathname === submenu.url}
-                            className={`rounded-full overflow-visible ${submenu.soon ? "text-muted-foreground/70" : ""}`}
+                            className={`rounded-xl overflow-visible ${submenu.soon ? "text-muted-foreground/70" : ""}`}
                           >
                             <Link href={submenu.url}>
                               {submenu.icon &&
@@ -92,7 +92,7 @@ export const NavMain = ({ menus }: NavMainProps) => {
                   asChild
                   tooltip={menu.title}
                   isActive={pathname === menu.url}
-                  className={`rounded-full ${menu.soon ? "text-muted-foreground/70" : ""}`}
+                  className={`rounded-xl ${menu.soon ? "text-muted-foreground/70" : ""}`}
                 >
                   <Link href={menu.url}>
                     {menu.icon && <HugeiconsIcon icon={menu.icon} className="nav-icon text-sidebar-icon" />}
@@ -130,7 +130,7 @@ export const NavMainNew = ({ menus }: NavMainProps) => {
                     asChild
                     tooltip={submenu.title}
                     isActive={pathname === submenu.url}
-                    className={`font-[450] rounded-full overflow-visible`}
+                    className={`font-[450] rounded-xl overflow-visible`}
                   >
                     <Link href={submenu.url}>
                       {submenu.icon && (
