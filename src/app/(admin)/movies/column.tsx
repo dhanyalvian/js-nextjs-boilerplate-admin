@@ -1,0 +1,47 @@
+//- src/app/(admin)/movies/column.tsx
+
+import {
+  CellImagePopup,
+  imageColumnSize,
+} from "@/components/core/data-table/columns"
+import { RespMovieList } from "./interface"
+import { Column } from "@/components/core/data-table/interface"
+import { DateFormatted } from "@/lib/date"
+import { Badge } from "@/components/ui/badge"
+
+export const Columns: Column<RespMovieList>[] = [
+  {
+    key: "thumbnailPath",
+    header: "Thumbnail",
+    size: imageColumnSize,
+    render: (row) => {
+      return (
+        <CellImagePopup
+          src={row.thumbnailPath || ""}
+          alt={row.title}
+          title={row.title}
+          className="p-1"
+        />
+      )
+    },
+  },
+  {
+    key: "title",
+    header: "Title",
+    render: (row) => {
+      return (
+        <div className="flex flex-col gap-1">
+          <div>{row.title}</div>
+          <Badge variant="secondary">
+            {DateFormatted(row.releaseDate)}
+          </Badge>
+        </div>
+      )
+    },
+  },
+  {
+    key: "originalTitle",
+    header: "Original Title",
+    size: 400,
+  },
+]
