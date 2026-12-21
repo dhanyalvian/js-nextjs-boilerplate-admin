@@ -32,6 +32,13 @@ export const Columns: Column<RespMovieList>[] = [
       return (
         <div className="flex flex-col gap-1">
           <div>{row.title}</div>
+
+          {row.originalTitle && row.originalTitle !== row.title && (
+            <div className="line-clamp-1 text-xs text-muted-foreground/80">
+              {row.originalTitle}
+            </div>
+          )}
+
           <Badge variant="secondary">
             {DateFormatted(row.releaseDate)}
           </Badge>
@@ -40,8 +47,13 @@ export const Columns: Column<RespMovieList>[] = [
     },
   },
   {
-    key: "originalTitle",
-    header: "Original Title",
-    size: 400,
+    key: "overview",
+    header: "Overview",
+    size: 700,
+    render: (row) => (
+      <div className="text-wrap">
+        {row.overview}
+      </div>
+    ),
   },
 ]

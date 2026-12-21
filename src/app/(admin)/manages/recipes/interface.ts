@@ -1,4 +1,4 @@
-//- src/app/(admin)/manages/recipes/interface.tsx
+//- src/app/(admin)/manages/recipes/interface.ts
 
 import { DropdownResp } from "@/types/response";
 

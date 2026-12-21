@@ -33,7 +33,7 @@ export default function RootLayout({
         <ReactQueryProvider>
           {children}
           <Toaster
-            position="top-center"
+            position="top-right"
             toastOptions={{
               classNames: {
                 toast: "group font-sans border-2",

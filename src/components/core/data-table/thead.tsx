@@ -9,13 +9,13 @@ interface DataTableTheadProps<T> {
 }
 export const DataTableThead = <T extends object>({ columns }: DataTableTheadProps<T>) => {
   return (
-    <TableHeader className="bg-table-header uppercase">
+    <TableHeader className="bg-table-header">
       <TableRow>
         {columns.map((col) => (
           <TableHead
             key={col.key}
             className={cn(
-              "first:pl-3 last:pr-3 text-xs font-medium",
+              "first:pl-3 last:pr-3 text-xs-plus font-medium",
               col.className,
             )}
             style={col.size ? { width: `${col.size}px` } : undefined}

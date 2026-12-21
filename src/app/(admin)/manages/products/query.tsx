@@ -9,8 +9,10 @@ import {
 } from "./interface"
 import { ScrollToTop } from "@/lib/scroll"
 
+const endpoint = "products"
+
 export const GetManageProductFilter = async (): Promise<ApiResp<RespManageProductFilter>> => {
-  const data = await ApiInternal("/products/filters")
+  const data = await ApiInternal(`/${endpoint}/filters`)
   return data
 }
 
@@ -18,7 +20,7 @@ export const GetManageProductList = async ({
   page, limit, search, filters,
 }: GetListParams<ReqManageProductFilter>): Promise<ApiResp<RespManageProductList>> => {
   const params = GetQueryParams<ReqManageProductFilter>({ page, limit, search, filters })
-  const data = await ApiInternal(`/products?${params}`)
+  const data = await ApiInternal(`/${endpoint}?${params}`)
   ScrollToTop()
 
   return data

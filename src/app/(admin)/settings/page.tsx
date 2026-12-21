@@ -5,7 +5,7 @@ import { MaintenancePage } from "@/components/core/maintenance"
 const SettingPage = () => {
   const breadcrumbItems = [
     {
-      label: "Pengaturan",
+      label: "Settings",
     },
   ]
   return <MaintenancePage breadcrumbItems={breadcrumbItems} />

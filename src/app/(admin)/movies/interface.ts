@@ -13,8 +13,9 @@ export interface RespMovieFilter {
 export interface RespMovieList {
   id: number,
   title: string,
-  originalTitle: string,
+  originalTitle?: string,
   originalLanguage: string,
+  overview: string,
   releaseDate: string,
   posterPath?: string,
   thumbnailPath?: string,

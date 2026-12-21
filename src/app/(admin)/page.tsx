@@ -7,7 +7,7 @@ import { SectionCards } from "@/components/sections/dashboard/section-cards"
 
 const breadcrumbItems = [
   {
-    label: "Dasbor",
+    label: "Dashboard",
   },
 ]
 

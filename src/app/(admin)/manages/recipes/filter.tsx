@@ -1,10 +1,10 @@
 //- src/app/(admin)/manages/recipes/filter.tsx
 
 import { DataTableFilterProps } from "@/components/core/data-table/interface"
-import { ReqManageRecipeFilter, RespManageRecipeFilter } from "./interface"
+import { FilterVerticalIcon, RacingFlagIcon, UtensilsIcon } from "@hugeicons/core-free-icons"
 import { useListSearchFilterApply } from "@/components/core/data-table/filters"
 import { GetManageRecipeList } from "./query"
-import { FilterVerticalIcon, RacingFlagIcon, UtensilsIcon } from "@hugeicons/core-free-icons"
+import { ReqManageRecipeFilter, RespManageRecipeFilter } from "./interface"
 
 interface GetDataTableFilterProps extends RespManageRecipeFilter {
   isLoading: boolean,
@@ -61,7 +61,7 @@ export const useDataTableApply = ({
   setAppliedFilter,
 }: UseDataTableApplyProps) => {
   return useListSearchFilterApply<ReqManageRecipeFilter>({
-    queryKeyBase: ["manages", "product", "list"],
+    queryKeyBase: ["manages", "recipes", "lists"],
     search,
     limit,
     setSearch,

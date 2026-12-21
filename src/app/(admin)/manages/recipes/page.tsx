@@ -4,31 +4,69 @@
 
 import { useCurl } from "@/lib/api"
 import { ReqManageRecipeFilter, RespManageRecipeList } from "./interface"
-import { Suspense, useEffect, useState } from "react"
+import { Suspense, useEffect, useState, useSyncExternalStore } from "react"
 import { useQueries } from "@tanstack/react-query"
 import { AppHeader, AppMain } from "@/components/core/app-layout"
 import { DataError, DataTable } from "@/components/core/data-table/table"
-import { Columns } from "./column"
-import { GetDataTableFilter, useDataTableApply } from "./filter"
+import {
+  DataTableFilterProps,
+  DataTableViewMode,
+} from "@/components/core/data-table/interface"
 import { GetManageRecipeFilter, GetManageRecipeList } from "./query"
-import { DataTableFilterProps } from "@/components/core/data-table/interface"
+import { Columns } from "./column"
+import { ManageRecipeGrid } from "./grid"
+import { GetDataTableFilter, useDataTableApply } from "./filter"
 
 const breadcrumbItems = [
   { label: "Manages" },
   { label: "Recipe" },
 ]
 
+const viewModeStorageKey = "manages-recipes:view-mode"
+const viewModeListeners = new Set<() => void>()
+
+const readStoredViewMode = (): DataTableViewMode => {
+  try {
+    const saved = localStorage.getItem(viewModeStorageKey)
+    return saved === "grid" || saved === "list" ? saved : "list"
+  } catch {
+    return "list"
+  }
+}
+
+const subscribeViewMode = (onStoreChange: () => void) => {
+  viewModeListeners.add(onStoreChange)
+  return () => {
+    viewModeListeners.delete(onStoreChange)
+  }
+}
+
+const storeViewMode = (mode: DataTableViewMode) => {
+  try {
+    localStorage.setItem(viewModeStorageKey, mode)
+  } catch {
+    // ignore storage errors
+  }
+  viewModeListeners.forEach((listener) => listener())
+}
+
 const ManageRecipeContent = () => {
   const [appliedFilter, setAppliedFilter] = useState<ReqManageRecipeFilter>({})
+  const viewMode = useSyncExternalStore<DataTableViewMode>(
+    subscribeViewMode,
+    readStoredViewMode,
+    () => "list",
+  )
+
   const {
     search,
     setSearch,
     debouncedSearch,
     setDebouncedSearch,
-    limit,
     page,
     setPage,
   } = useCurl()
+  const limit = viewMode === "grid" ? 40 : 20
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -38,11 +76,15 @@ const ManageRecipeContent = () => {
     return () => clearTimeout(handler)
   }, [search, setDebouncedSearch, setPage])
 
+  useEffect(() => {
+    setPage(1)
+  }, [viewMode, setPage])
+
   const queries = useQueries({
     queries: [
       {
         queryFn: () => GetManageRecipeFilter(),
-        queryKey: ["manages", "recipes", "filter"],
+        queryKey: ["manages", "recipes", "filters"],
         refetchOnWindowFocus: false,
       },
       {
@@ -55,7 +97,7 @@ const ManageRecipeContent = () => {
         queryKey: [
           "manages",
           "recipes",
-          "list",
+          "lists",
           page,
           limit,
           debouncedSearch,
@@ -81,7 +123,7 @@ const ManageRecipeContent = () => {
     setAppliedFilter,
   })
 
-  const ManageRecipeListFilter: DataTableFilterProps = GetDataTableFilter({
+  const ManageManageRecipeFilter: DataTableFilterProps = GetDataTableFilter({
     cuisine: queryManageRecipeFilter.data?.record?.cuisine || [],
     difficulty: queryManageRecipeFilter.data?.record?.difficulty || [],
     mealType: queryManageRecipeFilter.data?.record?.mealType || [],
@@ -100,15 +142,24 @@ const ManageRecipeContent = () => {
             columns={Columns}
             data={records}
             isLoading={isLoading}
-            emptyMessage="Belum ada kategori."
+            emptyMessage="Belum ada data."
             search={{
               searchValue: search,
               setSearch: setSearch,
               setPage: setPage,
               isLoading: isLoading,
             }}
-            filters={ManageRecipeListFilter}
+            filters={ManageManageRecipeFilter}
             onApply={handleListSearchFilterApply}
+            viewMode={viewMode}
+            onViewModeChange={storeViewMode}
+            renderGrid={(rows, gridLoading) => (
+              <ManageRecipeGrid
+                data={rows}
+                isLoading={gridLoading}
+                emptyMessage="Belum ada data."
+              />
+            )}
             pagination={{
               limit: limit,
               totalRecord: pagination?.totalRecord || 0,

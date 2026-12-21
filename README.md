@@ -16,6 +16,37 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Docker
+
+Run the production build in Docker:
+
+```bash
+docker compose up -d --build
+```
+
+Open [http://localhost:3000](http://localhost:3000). Configuration is read from `.env` (see `.env.sample`):
+
+- `NEXT_PUBLIC_*` values are baked in at **build time** — rebuild after changing them (`docker compose build`).
+- `CONFIG_API_URL` is read at **runtime** by the API routes. It defaults to `http://host.docker.internal:8087`, so a backend running on your host machine is reachable from the container.
+
+Useful commands:
+
+```bash
+docker compose logs -f     # tail logs
+PORT=3100 docker compose up -d   # run on a different host port
+docker compose down         # stop
+```
+
+Without Compose:
+
+```bash
+docker build -t tmdb-dashboard .
+docker run -p 3000:3000 \
+  -e CONFIG_API_URL="http://host.docker.internal:8087" \
+  tmdb-dashboard
+```
+
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

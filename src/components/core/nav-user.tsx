@@ -35,6 +35,8 @@ import { navObj } from "@/types/nav"
 interface userLoggedResp {
   id: number,
   email: string,
+  firstname: string,
+  lastname?: string,
   name: string,
   avatar: string,
 }
@@ -68,7 +70,13 @@ export const NavUser = ({ menus }: NavUserProps) => {
   const [queryUserLogged] = queries
   const avatar = queryUserLogged.data?.avatar ?? ""
   const email = queryUserLogged.data?.email ?? ""
-  const fullname = queryUserLogged.data?.name ?? ""
+  const firstname = queryUserLogged.data?.firstname ?? ""
+  const lastname = queryUserLogged.data?.lastname ?? ""
+  
+  let fullname = firstname
+  if (lastname != "") {
+    fullname = fullname + " " + lastname
+  }
 
   return (
     <SidebarMenu>

@@ -8,8 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ListXIcon } from "@hugeicons/core-free-icons"
+import { PhotoGridLayout } from "@/components/core/data-table/grid"
 
-const skeletonCount = 12
+const skeletonCount = 8
 
 interface MovieGridProps {
   data: RespMovieList[],
@@ -23,7 +24,7 @@ export const MovieGrid = ({
 }: MovieGridProps) => {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-10">
+      <PhotoGridLayout>
         {Array.from({ length: skeletonCount }).map((_, i) => (
           <div key={i} className="mx-auto flex w-full flex-col gap-2">
             <Skeleton className="aspect-2/3 w-full rounded-2xl" />
@@ -31,7 +32,7 @@ export const MovieGrid = ({
             <Skeleton className="h-4 w-1/2 rounded" />
           </div>
         ))}
-      </div>
+      </PhotoGridLayout>
     )
   }
 
@@ -51,7 +52,7 @@ export const MovieGrid = ({
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-10">
+    <PhotoGridLayout>
       {data.map((row) => (
         <div key={row.id} className="group mx-auto flex w-full flex-col gap-2">
           <div className="relative aspect-2/3 w-full overflow-hidden rounded-2xl border border-sidebar-border bg-muted">
@@ -84,6 +85,6 @@ export const MovieGrid = ({
           </div>
         </div>
       ))}
-    </div>
+    </PhotoGridLayout>
   )
 }

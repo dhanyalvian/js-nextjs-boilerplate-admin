@@ -57,7 +57,7 @@ export const NavMain = ({ menus }: NavMainProps) => {
                       />
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
-                  
+
                   <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
                     <SidebarMenuSub className="gap-0.5 pt-0.5 pb-0">
                       {menu.submenus?.map((submenu) => (
@@ -108,7 +108,7 @@ export const NavMain = ({ menus }: NavMainProps) => {
   )
 }
 
-export const NavMainNew = ({ menus }: NavMainProps) => {
+export const NavMenu = ({ menus }: NavMainProps) => {
   const pathname = usePathname()
 
   return (
@@ -118,7 +118,7 @@ export const NavMainNew = ({ menus }: NavMainProps) => {
           <div key={menu.id} className="mb-2">
             {menu.title && (
               <SidebarGroupLabel
-                className="uppercase text-[11px] text-[#86868B] font-semibold"
+                className="h-6 uppercase text-[11px] text-[#86868B] font-semibold"
               >
                 {menu.title}
               </SidebarGroupLabel>
@@ -130,19 +130,23 @@ export const NavMainNew = ({ menus }: NavMainProps) => {
                     asChild
                     tooltip={submenu.title}
                     isActive={pathname === submenu.url}
-                    className={`font-[450] rounded-full overflow-visible`}
+                    className={`rounded-full overflow-visible`}
                   >
-                    <Link href={submenu.url}>
+                    <Link
+                      href={submenu.soon ? "#" : submenu.url}
+                      aria-disabled={submenu.soon}
+                      tabIndex={submenu.soon ? -1 : undefined}
+                      onClick={submenu.soon ? (e) => e.preventDefault() : undefined}
+                      className={submenu.soon ? "cursor-not-allowed" : ""}
+                    >
                       {submenu.icon && (
                         <HugeiconsIcon
                           icon={submenu.icon}
                           strokeWidth={1.5}
-                          className={`nav-icon ${submenu.soon ? "text-sidebar-disabled" : "text-sidebar-icon"}`}
+                          className={`nav-icon ${submenu.soon ? "text-muted-foreground/70" : "text-sidebar-icon"}`}
                         />
                       )}
-                      <span
-                        className={`text-sm font-medium ${submenu.soon ? "text-sidebar-disabled" : ""}`}
-                      >
+                      <span className={`font-sidebar-menu ${submenu.soon ? "text-muted-foreground/70" : ""}`}>
                         {submenu.title}
                       </span>
                     </Link>

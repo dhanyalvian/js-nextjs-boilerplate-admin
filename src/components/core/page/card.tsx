@@ -41,7 +41,7 @@ const PageCard = ({
             <HugeiconsIcon
               icon={GalleryVerticalEndIcon}
               strokeWidth={2}
-              className="size-5.5! text-logo"
+              className="size-5.5! text-sidebar-icon"
             />
           </div>
           <span className="text-xl font-semibold">

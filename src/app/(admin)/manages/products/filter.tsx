@@ -1,15 +1,12 @@
 //- src/app/(admin)/manages/products/filter.tsx
 
 import { DataTableFilterProps } from "@/components/core/data-table/interface"
-import { DropdownResp } from "@/types/response"
 import { DashboardSquare01Icon, Tag01Icon } from "@hugeicons/core-free-icons"
 import { useListSearchFilterApply } from "@/components/core/data-table/filters"
 import { GetManageProductList } from "./query"
-import { ReqManageProductFilter } from "./interface"
+import { ReqManageProductFilter, RespManageProductFilter } from "./interface"
 
-interface GetDataTableFilterProps {
-  brand: DropdownResp[],
-  category: DropdownResp[],
+interface GetDataTableFilterProps extends RespManageProductFilter {
   isLoading: boolean,
 }
 export const GetDataTableFilter = ({
@@ -34,7 +31,6 @@ export const GetDataTableFilter = ({
       options: category,
       isLoading: isLoading,
       icon: DashboardSquare01Icon,
-      // searchable: true,
     },
   ]
 }
@@ -56,7 +52,7 @@ export const useDataTableApply = ({
   setAppliedFilter,
 }: UseDataTableApplyProps) => {
   return useListSearchFilterApply<ReqManageProductFilter>({
-    queryKeyBase: ["manages", "product", "list"],
+    queryKeyBase: ["manages", "products", "lists"],
     search,
     limit,
     setSearch,

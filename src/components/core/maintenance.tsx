@@ -6,8 +6,10 @@ import { AppHeader, AppMain } from "@/components/core/app-layout"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"
-import { WrenchIcon, ArrowLeftIcon } from "lucide-react"
+import { WrenchIcon } from "lucide-react"
 import Link from "next/link"
+import { Home04Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 interface MaintenancePageProps {
   breadcrumbItems?: { label: string; href?: string }[]
@@ -39,12 +41,15 @@ export const MaintenancePage = ({ breadcrumbItems }: MaintenancePageProps) => {
               </Alert>
 
               <Button
-                className="mt-6"
+                className="mt-6 rounded-full"
                 asChild
               >
                 <Link href="/">
-                  <ArrowLeftIcon className="mr-2 h-4 w-4" />
-                  Kembali ke halaman utama
+                  <HugeiconsIcon
+                    icon={Home04Icon}
+                    strokeWidth={2}
+                  />
+                  Back to Homepage
                 </Link>
               </Button>
             </CardContent>

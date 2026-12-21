@@ -5,7 +5,7 @@ import { MaintenancePage } from "@/components/core/maintenance"
 const HelpPage = () => {
   const breadcrumbItems = [
     {
-      label: "Bantuan",
+      label: "Helps",
     },
   ]
   return <MaintenancePage breadcrumbItems={breadcrumbItems} />
