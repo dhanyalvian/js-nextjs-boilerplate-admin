@@ -76,12 +76,12 @@ export const FilterCheckbox = ({
           />
         )}
 
-        <div className={`text-xs-plus pr-0.5 ${selectedValues.length == 0 && "text-muted-foreground"}`}>
+        <div className={`text-xs pr-0.5 ${selectedValues.length == 0 && "text-muted-foreground"}`}>
           {result}
         </div>
 
         {selectedValues.length > 0 && (
-          <Badge className="text-[10px]">
+          <Badge className="text-[11px]">
             {labels.length}
           </Badge>
         )}
@@ -197,7 +197,7 @@ export const FilterDateRange = ({
           variant="outline"
           size="sm"
           className={cn(
-            "justify-start px-2.5 font-normal text-xs-plus h-8 hover:border-ring data-[state=open]:border-ring",
+            "justify-start px-2.5 font-normal text-xs h-8 hover:border-ring data-[state=open]:border-ring",
             !value.from && "text-muted-foreground",
           )}
           disabled={disabled}

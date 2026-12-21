@@ -1,7 +1,7 @@
 //- src/app/(admin)/manages/products/filter.tsx
 
 import { DataTableFilterProps } from "@/components/core/data-table/interface"
-import { DashboardSquare01Icon, Tag01Icon } from "@hugeicons/core-free-icons"
+import { LayerIcon, Tag01Icon } from "@hugeicons/core-free-icons"
 import { useListSearchFilterApply } from "@/components/core/data-table/filters"
 import { GetManageProductList } from "./query"
 import { ReqManageProductFilter, RespManageProductFilter } from "./interface"
@@ -30,7 +30,7 @@ export const GetDataTableFilter = ({
       label: "Category",
       options: category,
       isLoading: isLoading,
-      icon: DashboardSquare01Icon,
+      icon: LayerIcon,
     },
   ]
 }

@@ -13,9 +13,10 @@ import {
 } from "./interface"
 import { FilterCheckbox, FilterDateRange, FilterReset } from "./filters"
 import { ButtonSubmit } from "../button"
-import { FunnelIcon, GridViewIcon, ListViewIcon } from "@hugeicons/core-free-icons"
+import { DragDropIcon, FunnelIcon, LogsIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { IconSizeCss } from "@/lib/base"
 
 export const DataTable = <T extends object>({
   columns,
@@ -120,7 +121,7 @@ export const DataTable = <T extends object>({
 
           <div className="ml-auto flex items-center gap-1.5">
             {onViewModeChange && (
-              <ToggleGroup
+               <ToggleGroup
                 type="single"
                 value={viewMode}
                 onValueChange={(value) => {
@@ -128,25 +129,33 @@ export const DataTable = <T extends object>({
                 }}
                 variant="outline"
                 size="sm"
-                className="bg-background shadow-none"
+                className="bg-background shadow-none rounded-full overflow-hidden"
               >
                 <ToggleGroupItem
                   type="button"
                   value="list"
                   aria-label="List view"
                   title="List view"
-                  className="px-2"
+                  className="px-2 pl-3 rounded-l-full text-muted-foreground data-[state=on]:text-sidebar-icon"
                 >
-                  <HugeiconsIcon icon={ListViewIcon} strokeWidth={2} />
+                  <HugeiconsIcon
+                    icon={LogsIcon}
+                    strokeWidth={2}
+                    className={IconSizeCss}
+                  />
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   type="button"
                   value="grid"
                   aria-label="Grid view"
                   title="Grid view"
-                  className="px-2"
+                  className="px-2 pr-3 rounded-r-full text-muted-foreground data-[state=on]:text-sidebar-icon"
                 >
-                  <HugeiconsIcon icon={GridViewIcon} strokeWidth={2} />
+                  <HugeiconsIcon
+                    icon={DragDropIcon}
+                    strokeWidth={2}
+                    className={IconSizeCss}
+                  />
                 </ToggleGroupItem>
               </ToggleGroup>
             )}
