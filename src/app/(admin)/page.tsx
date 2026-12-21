@@ -5,16 +5,13 @@ import { ChartAreaInteractive } from "@/components/sections/dashboard/chart-area
 import { LatestProjects } from "@/components/sections/dashboard/latest-projects"
 import { SectionCards } from "@/components/sections/dashboard/section-cards"
 
-const breadcrumbItems = [
-  {
-    label: "Dashboard",
-  },
-]
-
 const DashboardPage = () => {
   return (
     <>
-      <AppHeader breadcrumbItems={breadcrumbItems} />
+      <AppHeader
+        title="Dashboard"
+        description="Overview of your business activity and performance."
+      />
 
       <AppMain>
         <div className="grid gap-4 pt-0">

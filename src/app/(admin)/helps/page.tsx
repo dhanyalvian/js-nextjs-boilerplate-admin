@@ -3,12 +3,12 @@
 import { MaintenancePage } from "@/components/core/maintenance"
 
 const HelpPage = () => {
-  const breadcrumbItems = [
-    {
-      label: "Helps",
-    },
-  ]
-  return <MaintenancePage breadcrumbItems={breadcrumbItems} />
+  return (
+    <MaintenancePage
+      title="Helps"
+      description="Help center and application usage guides."
+    />
+  )
 }
 
 export default HelpPage

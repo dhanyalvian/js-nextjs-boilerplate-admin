@@ -17,11 +17,6 @@ import { Columns } from "./column"
 import { ManageProductGrid } from "./grid"
 import { GetDataTableFilter, useDataTableApply } from "./filter"
 
-const breadcrumbItems = [
-  { label: "Manages" },
-  { label: "Product" },
-]
-
 const viewModeStorageKey = "manages-products:view-mode"
 const viewModeListeners = new Set<() => void>()
 
@@ -131,7 +126,10 @@ const ManageProductContent = () => {
 
   return (
     <>
-      <AppHeader breadcrumbItems={breadcrumbItems} />
+      <AppHeader
+        title="Manage Product"
+        description="Manage product catalog and stock."
+      />
 
       <AppMain>
         {isError ? (

@@ -17,11 +17,6 @@ import { Columns } from "./column"
 import { ManageRecipeGrid } from "./grid"
 import { GetDataTableFilter, useDataTableApply } from "./filter"
 
-const breadcrumbItems = [
-  { label: "Manages" },
-  { label: "Recipe" },
-]
-
 const viewModeStorageKey = "manages-recipes:view-mode"
 const viewModeListeners = new Set<() => void>()
 
@@ -132,7 +127,10 @@ const ManageRecipeContent = () => {
 
   return (
     <>
-      <AppHeader breadcrumbItems={breadcrumbItems} />
+      <AppHeader
+        title="Manage Recipe"
+        description="Manage registered recipes."
+      />
 
       <AppMain>
         {isError ? (

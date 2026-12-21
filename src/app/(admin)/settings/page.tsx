@@ -3,12 +3,12 @@
 import { MaintenancePage } from "@/components/core/maintenance"
 
 const SettingPage = () => {
-  const breadcrumbItems = [
-    {
-      label: "Settings",
-    },
-  ]
-  return <MaintenancePage breadcrumbItems={breadcrumbItems} />
+  return (
+    <MaintenancePage
+      title="Settings"
+      description="Configure your application preferences."
+    />
+  )
 }
 
 export default SettingPage

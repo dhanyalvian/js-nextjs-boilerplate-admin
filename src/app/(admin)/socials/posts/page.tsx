@@ -11,11 +11,6 @@ import { DataError, DataTable } from "@/components/core/data-table/table"
 import { Columns } from "./column"
 import { GetSocialPostList } from "./query"
 
-const breadcrumbItems = [
-  { label: "Socials" },
-  { label: "Post" },
-]
-
 const SocialPostContent = () => {
   const {
     search,
@@ -64,7 +59,10 @@ const SocialPostContent = () => {
 
   return (
     <>
-      <AppHeader breadcrumbItems={breadcrumbItems} />
+      <AppHeader
+        title="Social Post"
+        description="Manage social media post content."
+      />
 
       <AppMain>
         {isError ? (

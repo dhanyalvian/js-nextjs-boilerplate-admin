@@ -20,18 +20,21 @@ export async function POST(req: Request) {
   }
 
   const data = await res.json()
+  const isSecure =
+    req.headers.get("x-forwarded-proto") === "https" ||
+    new URL(req.url).protocol === "https:"
 
   ;(await cookies()).set(AccessTokenKey, data.record.accessToken, {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
+    secure: isSecure,
+    sameSite: "lax",
     path: "/",
   })
 
   ;(await cookies()).set(RefreshTokenKey, data.record.refreshToken, {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
+    secure: isSecure,
+    sameSite: "lax",
     path: "/",
   })
 

@@ -13,11 +13,6 @@ import { GetDataTableFilter, useDataTableApply } from "./filter"
 import { GetManageUserList } from "./query"
 import { DataTableFilterProps } from "@/components/core/data-table/interface"
 
-const breadcrumbItems = [
-  { label: "Manages" },
-  { label: "User" },
-]
-
 const ManageUserContent = () => {
   const [appliedFilter, setAppliedFilter] = useState<ReqManageUserFilter>({})
   const {
@@ -82,7 +77,10 @@ const ManageUserContent = () => {
 
   return (
     <>
-      <AppHeader breadcrumbItems={breadcrumbItems} />
+      <AppHeader
+        title="Manage User"
+        description="Manage user accounts and their access rights."
+      />
 
       <AppMain>
         {isError ? (

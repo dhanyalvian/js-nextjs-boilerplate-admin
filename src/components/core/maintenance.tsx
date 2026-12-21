@@ -12,13 +12,17 @@ import { Home04Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
 interface MaintenancePageProps {
-  breadcrumbItems?: { label: string; href?: string }[]
+  title?: string
+  description?: string
 }
 
-export const MaintenancePage = ({ breadcrumbItems }: MaintenancePageProps) => {
+export const MaintenancePage = ({ title, description }: MaintenancePageProps) => {
   return (
     <>
-      <AppHeader breadcrumbItems={breadcrumbItems} />
+      <AppHeader
+        title={title}
+        description={description}
+      />
 
       <AppMain>
         <div className="flex items-center justify-center h-full">
