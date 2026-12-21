@@ -11,11 +11,6 @@ import { DataError, DataTable } from "@/components/core/data-table/table"
 import { Columns } from "./column"
 import { GetSocialQuoteList } from "./query"
 
-const breadcrumbItems = [
-  { label: "Socials" },
-  { label: "Quote" },
-]
-
 const SocialQuoteContent = () => {
   const {
     search,
@@ -64,7 +59,10 @@ const SocialQuoteContent = () => {
 
   return (
     <>
-      <AppHeader breadcrumbItems={breadcrumbItems} />
+      <AppHeader
+        title="Social Quote"
+        description="Manage the list of quotes shown in the app."
+      />
 
       <AppMain>
         {isError ? (

@@ -3,11 +3,10 @@
 import { MaintenancePage } from "@/components/core/maintenance"
 
 export default function ProfilesMaintenancePage() {
-  const breadcrumbItems = [
-    {
-      label: "Profil",
-    },
-  ]
-  
-  return <MaintenancePage breadcrumbItems={breadcrumbItems} />
+  return (
+    <MaintenancePage
+      title="Profile"
+      description="Manage your profile information."
+    />
+  )
 }

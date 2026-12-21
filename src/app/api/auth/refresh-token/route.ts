@@ -4,9 +4,9 @@ import { AccessTokenKey, RefreshTokenKey } from "@/lib/app"
 import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
 
-export async function POST() {
+export async function POST(req: Request) {
   const cookieStore = await cookies()
-  const refreshToken = cookieStore.get(AccessTokenKey)?.value
+  const refreshToken = cookieStore.get(RefreshTokenKey)?.value
 
   if (!refreshToken) {
     return NextResponse.json({ message: "No refresh token" }, { status: 401 })
@@ -26,18 +26,21 @@ export async function POST() {
   }
 
   const data = await res.json()
+  const isSecure =
+    req.headers.get("x-forwarded-proto") === "https" ||
+    new URL(req.url).protocol === "https:"
 
   ;(await cookies()).set(AccessTokenKey, data.record.accessToken, {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
+    secure: isSecure,
+    sameSite: "lax",
     path: "/",
   })
 
   ;(await cookies()).set(RefreshTokenKey, data.record.refreshToken, {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
+    secure: isSecure,
+    sameSite: "lax",
     path: "/",
   })
 

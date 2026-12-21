@@ -15,11 +15,6 @@ import { DataTableFilterProps } from "@/components/core/data-table/interface"
 import { CardStats } from "./card"
 import { CardSectionStandard } from "@/components/core/card/section"
 
-const breadcrumbItems = [
-  { label: "Sales" },
-  { label: "Order" },
-]
-
 const SalesOrderContent = () => {
   const [appliedFilter, setAppliedFilter] = useState<ReqSalesOrderFilter>({})
   const {
@@ -91,7 +86,10 @@ const SalesOrderContent = () => {
 
   return (
     <>
-      <AppHeader breadcrumbItems={breadcrumbItems} />
+      <AppHeader
+        title="Sales Order"
+        description="Track and manage customer orders."
+      />
 
       <AppMain>
         <CardSectionStandard cardStats={CardStats} isLoading={false} />

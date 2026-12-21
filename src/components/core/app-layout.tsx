@@ -1,75 +1,38 @@
 //- components/core/app-footer.tsx
 
 import React from "react"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "../ui/breadcrumb"
-import { Separator } from "../ui/separator"
 import Link from "next/link"
 import { AppConfig } from "@/lib/app"
 import { cn } from "@/lib/utils"
-import { Home04Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 
 interface AppHeaderProps {
-  breadcrumbItems?: { label: string; href?: string }[]
+  // breadcrumbItems?: { label: string; href?: string }[]
+  title?: string
+  description?: string
 }
 
-const AppHeader = ({ breadcrumbItems }: AppHeaderProps) => {
+const AppHeader = ({ title, description }: AppHeaderProps) => {
   return (
     <header
       className={cn(
-        "flex h-11 shrink-0 items-center gap-2",
-        "transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-11",
+        "flex shrink-0 flex-col gap-1 px-4 pb-3",
+        "transition-[width,height] ease-linear",
       )}
     >
-      <div className="flex items-center gap-2 px-4">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">
-                <HugeiconsIcon
-                  icon={Home04Icon}
-                  strokeWidth={2}
-                  className="size-4.5! text-sidebar-icon hover:text-label"
-                />
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-
-            <Separator
-              orientation="vertical"
-              className="mr-1.5 data-[orientation=vertical]:h-4 bg-sidebar-border"
-            />
-
-            {breadcrumbItems?.map((item, index) => {
-              const isLast = index === breadcrumbItems.length - 1
-
-              return (
-                <React.Fragment key={index}>
-                  <BreadcrumbItem className="hidden md:block">
-                    {item.href ? (
-                      <BreadcrumbLink href={item.href} className="text-label text-md font-medium">
-                        {item.label}
-                      </BreadcrumbLink>
-                    ) : (
-                      <BreadcrumbPage className="text-label text-md font-medium">
-                        {item.label}
-                      </BreadcrumbPage>
-                    )}
-                  </BreadcrumbItem>
-
-                  {!isLast && <BreadcrumbSeparator />}
-                </React.Fragment>
-              )
-            })}
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
+      {(title || description) && (
+        <div className="flex flex-col gap-0 px-0 mt-3">
+          {title && (
+            <h1 className="text-2xl font-semibold tracking-tight text-label">
+              {title}
+            </h1>
+          )}
+          {description && (
+            <p className="max-w-2xl text-xs-plus text-muted-foreground">
+              {description}
+            </p>
+          )}
+        </div>
+      )}
     </header>
   )
 }
